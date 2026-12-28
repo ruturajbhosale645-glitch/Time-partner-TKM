@@ -1,0 +1,142 @@
+:root {
+  --bg: #080808;
+  --card: #171717;
+  --red: #f10d2c;
+  --white: #ffffff;
+  --gray: #aaaaaa;
+  --border: #303030;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+header {
+  background: #111;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  color: white;
+  font-weight: 800;
+}
+
+.logo span {
+  color: var(--red);
+}
+
+.page {
+  max-width: 700px;
+  margin: auto;
+}
+
+.person,
+.profile-menu,
+.chat-person {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+}
+
+.person {
+  transition: transform .2s, border-color .2s;
+}
+
+.person:hover {
+  transform: translateY(-2px);
+  border-color: var(--red);
+}
+
+.red {
+  background: var(--red);
+  color: white;
+  transition: opacity .2s;
+}
+
+.red:hover {
+  opacity: .85;
+}
+
+input, select {
+  color: white;
+}
+
+input::placeholder {
+  color: #888;
+}
+
+.bottom {
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+.nav {
+  min-width: 55px;
+}
+
+.modal {
+  backdrop-filter: blur(5px);
+}
+
+.modal-box {
+  border: 1px solid #444;
+  box-shadow: 0 15px 50px #0009;
+}
+
+.toast {
+  box-shadow: 0 5px 20px #0008;
+}
+
+@media (min-width: 700px) {
+  .page {
+    padding-left: 25px;
+    padding-right: 25px;
+  }
+
+  .bottom {
+    max-width: 700px;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 1px solid var(--border);
+    border-radius: 18px 18px 0 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .person img {
+    width: 85px;
+  }
+
+  .info {
+    font-size: 13px;
+  }
+
+  .nav {
+    font-size: 10px;
+  }
+}
