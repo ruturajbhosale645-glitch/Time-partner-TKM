@@ -1,142 +1,161 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 <title>TimePartner</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:#080808;color:white;
-  font-family:Arial,sans-serif;
+ background:#080808;color:white;
+ font-family:Arial,sans-serif;
 }
+button{cursor:pointer;border:0}
 header{
-  background:#111;padding:17px;
-  display:flex;justify-content:space-between;
-  align-items:center;border-bottom:1px solid #292929;
-  position:sticky;top:0;z-index:5;
+ background:#111;padding:16px;
+ display:flex;justify-content:space-between;
+ align-items:center;border-bottom:1px solid #292929;
+ position:sticky;top:0;z-index:5;
 }
 .logo{font-size:23px;font-weight:bold}
-.logo span{color:#ff1735}
-button{cursor:pointer;border:0}
+.logo span{color:#f10d2c}
 .red{
-  background:#f10d2c;color:white;
-  padding:12px 18px;border-radius:25px;
-  font-weight:bold;
+ background:#f10d2c;color:white;
+ padding:12px 18px;border-radius:25px;
+ font-weight:bold;
 }
-.page{display:none;padding:15px 15px 90px}
+.page{display:none;padding:15px 15px 100px}
 .page.active{display:block}
 .search{
-  width:100%;padding:14px;border-radius:25px;
-  background:#191919;color:white;
-  border:1px solid #333;margin:15px 0;
+ width:100%;padding:14px;border-radius:25px;
+ background:#191919;color:white;
+ border:1px solid #333;margin:15px 0;
 }
 .filters{display:flex;gap:8px;overflow:auto}
 .filter{
-  background:#202020;color:white;
-  border:1px solid #444;padding:10px 15px;
-  border-radius:25px;white-space:nowrap;
+ background:#202020;color:white;
+ border:1px solid #444;padding:10px 15px;
+ border-radius:25px;white-space:nowrap;
 }
 .filter.selected{background:#f10d2c}
 .person{
-  display:flex;gap:12px;background:#171717;
-  border:1px solid #303030;border-radius:17px;
-  padding:12px;margin-top:14px;
+ display:flex;gap:12px;background:#171717;
+ border:1px solid #303030;border-radius:17px;
+ padding:12px;margin-top:14px;
 }
 .person img{
-  width:105px;height:145px;object-fit:cover;
-  border-radius:12px;
+ width:95px;height:130px;object-fit:cover;
+ border-radius:12px;
 }
-.info{flex:1;line-height:1.8}
+.info{flex:1;line-height:1.8;min-width:0}
 .name{font-size:18px;font-weight:bold}
 .green{color:#15d96b}
 .price{color:#ff263f;font-weight:bold;font-size:18px}
 .bottom{
-  position:fixed;bottom:0;left:0;width:100%;
-  display:flex;justify-content:space-around;
-  background:#111;border-top:1px solid #333;
-  padding:10px 2px;z-index:10;
+ position:fixed;bottom:0;left:0;width:100%;
+ display:flex;justify-content:space-around;
+ background:#111;border-top:1px solid #333;
+ padding:10px 2px;z-index:10;
 }
 .nav{
-  background:none;color:#aaa;font-size:12px;
-  display:flex;flex-direction:column;
-  align-items:center;gap:5px;
+ background:none;color:#aaa;font-size:12px;
+ display:flex;flex-direction:column;
+ align-items:center;gap:5px;
 }
 .nav span{font-size:21px}
 .nav.active{color:#ff1735}
 .plus{
-  background:#f10d2c;color:white;
-  width:48px;height:48px;border-radius:50%;
-  font-size:28px;margin-top:-17px;
+ background:#f10d2c;color:white;
+ width:48px;height:48px;border-radius:50%;
+ font-size:28px;margin-top:-17px;
 }
 h2{margin:12px 0 18px}
 .chat-person{
-  display:flex;align-items:center;gap:12px;
-  padding:14px;background:#181818;
-  margin-bottom:10px;border-radius:14px;
-  width:100%;color:white;text-align:left;
+ display:flex;align-items:center;gap:12px;
+ padding:14px;background:#181818;
+ margin-bottom:10px;border-radius:14px;
+ width:100%;color:white;text-align:left;
 }
 .avatar{
-  width:45px;height:45px;border-radius:50%;
-  object-fit:cover;
+ width:45px;height:45px;border-radius:50%;
+ object-fit:cover;
 }
 .chat-box{
-  background:#141414;border-radius:15px;
-  padding:15px;min-height:280px;
+ background:#141414;border-radius:15px;
+ padding:15px;min-height:250px;
+ max-height:400px;overflow-y:auto;
 }
 .bubble{
-  padding:12px 15px;border-radius:16px;
-  margin:12px 0;max-width:85%;background:#303030;
+ padding:12px 15px;border-radius:16px;
+ margin:12px 0;max-width:85%;
+ background:#303030;overflow-wrap:anywhere;
 }
 .mine{background:#ef1233;margin-left:auto}
-.chat-input{
-  display:flex;gap:8px;margin-top:15px;
-}
+.chat-input{display:flex;gap:8px;margin-top:15px}
 .chat-input input{
-  flex:1;min-width:0;background:#222;
-  color:white;border:1px solid #444;
-  padding:13px;border-radius:25px;
+ flex:1;min-width:0;background:#222;
+ color:white;border:1px solid #444;
+ padding:13px;border-radius:25px;
 }
 .profile-top{text-align:center;padding:20px}
 .profile-photo{
-  width:110px;height:110px;border-radius:50%;
-  object-fit:cover;border:3px solid #f10d2c;
+ width:110px;height:110px;border-radius:50%;
+ object-fit:cover;border:3px solid #f10d2c;
 }
 .profile-menu{
-  background:#191919;border:1px solid #333;
-  padding:17px;border-radius:13px;margin:10px 0;
+ background:#191919;border:1px solid #333;
+ padding:17px;border-radius:13px;margin:10px 0;
 }
 .profile-menu button{
-  color:white;background:none;font-size:15px;
-  width:100%;text-align:left;
+ color:white;background:none;font-size:15px;
+ width:100%;text-align:left;
+}
+.profile-menu select{
+ width:100%;padding:12px;margin:12px 0;
+ background:#292929;color:white;
+ border:1px solid #444;border-radius:10px;
 }
 .stats{display:flex;gap:8px}
 .stat{
-  background:#191919;padding:15px 5px;
-  border-radius:12px;flex:1;text-align:center;
+ background:#191919;padding:15px 5px;
+ border-radius:12px;flex:1;text-align:center;
 }
 .modal{
-  display:none;position:fixed;inset:0;
-  background:#000c;z-index:20;
-  align-items:center;justify-content:center;
-  padding:20px;
+ display:none;position:fixed;inset:0;
+ background:#000c;z-index:20;
+ align-items:center;justify-content:center;
+ padding:20px;
 }
 .modal-box{
-  background:#191919;padding:22px;
-  border-radius:18px;width:100%;max-width:400px;
+ background:#191919;padding:22px;
+ border-radius:18px;width:100%;max-width:400px;
 }
 .modal-box input,.modal-box select{
-  width:100%;padding:13px;margin:9px 0;
-  background:#292929;color:white;
-  border:1px solid #444;border-radius:10px;
+ width:100%;padding:13px;margin:9px 0;
+ background:#292929;color:white;
+ border:1px solid #444;border-radius:10px;
 }
 .toast{
-  position:fixed;bottom:85px;left:50%;
-  transform:translateX(-50%);
-  background:#333;padding:13px 20px;
-  border-radius:25px;display:none;z-index:30;
-  width:max-content;max-width:90%;
+ position:fixed;bottom:85px;left:50%;
+ transform:translateX(-50%);
+ background:#333;padding:13px 20px;
+ border-radius:25px;display:none;z-index:30;
+ width:max-content;max-width:90%;
+}
+.booking-card{
+ background:#191919;border:1px solid #333;
+ padding:16px;border-radius:15px;margin:12px 0;
+ line-height:1.9;
+}
+.booking-card button{margin:8px 5px 0 0}
+.status{font-weight:bold;color:#ffb52e}
+.completed{color:#15d96b}
+.empty{
+ text-align:center;color:#999;
+ padding:35px 10px;
 }
 </style>
 </head>
@@ -144,236 +163,509 @@ h2{margin:12px 0 18px}
 <body>
 
 <header>
-  <div class="logo">Time<span>Partner</span></div>
-  <button onclick="notify('No new notifications')" style="background:none;color:white;font-size:23px">♧</button>
+ <div class="logo">Time<span>Partner</span></div>
+ <button onclick="notify('Notifications coming soon')"
+ style="background:none;color:white;font-size:23px">♧</button>
 </header>
 
 <!-- HOME -->
 <section id="home" class="page active">
-  <input class="search" id="search" placeholder="⌕ Search people..." oninput="filterPeople()">
+ <h2>Find Your TimePartner</h2>
 
-  <div class="filters">
-    <button class="filter selected" onclick="setFilter('All',this)">All</button>
-    <button class="filter" onclick="setFilter('Nearby',this)">📍 Nearby</button>
-    <button class="filter" onclick="setFilter('Male',this)">Male ♂</button>
-    <button class="filter" onclick="setFilter('Female',this)">Female ♀</button>
-  </div>
+ <input class="search" id="search"
+ placeholder="⌕ Search people..." oninput="filterPeople()">
 
-  <div id="people"></div>
+ <div class="filters">
+  <button class="filter selected" onclick="setFilter('All',this)">All</button>
+  <button class="filter" onclick="setFilter('Nearby',this)">📍 Nearby</button>
+  <button class="filter" onclick="setFilter('Male',this)">Male ♂</button>
+  <button class="filter" onclick="setFilter('Female',this)">Female ♀</button>
+ </div>
+
+ <div id="people"></div>
 </section>
 
 <!-- CHAT -->
 <section id="chat" class="page">
-  <h2>My Chats</h2>
-  <div id="chatList">
-    <button class="chat-person" onclick="openChat('Riya')">
-      <img class="avatar" src="https://i.pravatar.cc/100?img=47">
-      <div><b>Riya</b><br><small class="green">● Online</small><br><small>Hi! How are you?</small></div>
-    </button>
-    <button class="chat-person" onclick="openChat('Aarav')">
-      <img class="avatar" src="https://i.pravatar.cc/100?img=12">
-      <div><b>Aarav</b><br><small>Last message: Hello</small></div>
-    </button>
+ <h2>My Chats</h2>
+
+ <div id="chatList">
+  <button class="chat-person" onclick="openChat('Riya')">
+   <img class="avatar" src="https://i.pravatar.cc/100?img=47">
+   <div><b>Riya</b><br><small class="green">● Online</small></div>
+  </button>
+
+  <button class="chat-person" onclick="openChat('Aarav')">
+   <img class="avatar" src="https://i.pravatar.cc/100?img=12">
+   <div><b>Aarav</b><br><small>Available to chat</small></div>
+  </button>
+ </div>
+
+ <div id="conversation" style="display:none">
+  <button class="filter" onclick="closeChat()">← Back</button>
+  <h3 id="chatTitle" style="margin:15px 0"></h3>
+
+  <div style="display:flex;gap:8px;margin-bottom:15px">
+   <button class="red" onclick="notify('Audio calling needs server connection')">☎ Audio</button>
+   <button class="red" onclick="notify('Video calling needs server connection')">▣ Video</button>
+   <button class="filter" onclick="invite(currentChat)">Booking</button>
   </div>
 
-  <div id="conversation" style="display:none">
-    <button class="filter" onclick="closeChat()">← Back</button>
-    <h3 id="chatTitle" style="margin:15px 0"></h3>
-    <div style="display:flex;gap:10px;margin-bottom:15px">
-      <button class="red" onclick="notify('Audio calling requires server setup')">☎ Audio</button>
-      <button class="red" onclick="notify('Video calling requires server setup')">▣ Video</button>
-      <button class="filter" onclick="booking()">Booking</button>
-    </div>
-    <div class="chat-box" id="messages">
-      <div class="bubble">Hi! How can I help you?</div>
-    </div>
-    <div class="chat-input">
-      <input id="message" placeholder="Type a message...">
-      <button class="red" onclick="sendMessage()">➤</button>
-    </div>
+  <div class="chat-box" id="messages"></div>
+
+  <div class="chat-input">
+   <input id="message" placeholder="Type a message...">
+   <button class="red" onclick="sendMessage()">➤</button>
   </div>
+ </div>
+</section>
+
+<!-- BOOKINGS -->
+<section id="bookings" class="page">
+ <h2>My Bookings</h2>
+ <p style="color:#aaa;margin-bottom:15px">
+  Manage your booking sessions.
+ </p>
+
+ <div id="bookingList"></div>
 </section>
 
 <!-- PROFILE -->
 <section id="profile" class="page">
-  <h2>My Profile</h2>
-  <div class="profile-top">
-    <img class="profile-photo" src="https://i.pravatar.cc/200?img=12">
-    <h2>Aarav</h2>
-    <p style="color:#aaa">@Aarav_123</p>
-  </div>
+ <h2>My Profile</h2>
 
-  <div class="stats">
-    <div class="stat"><b>12</b><br>Followers</div>
-    <div class="stat"><b>8</b><br>Following</div>
-    <div class="stat"><b id="bookingCount">0</b><br>Bookings</div>
-  </div>
+ <div class="profile-top">
+  <img class="profile-photo" src="https://i.pravatar.cc/200?img=12">
+  <h2>Aarav</h2>
+  <p style="color:#aaa">@Aarav_123</p>
+ </div>
 
-  <div class="profile-menu">
-    <b>🕒 Available Time</b>
-    <select id="availableTime">
-      <option>1 Hour</option>
-      <option selected>2 Hours</option>
-      <option>3 Hours</option>
-      <option>4 Hours</option>
-      <option>5 Hours</option>
-    </select>
-    <button class="red" onclick="notify('Availability saved in this demo')">Save Availability</button>
-  </div>
+ <div class="stats">
+  <div class="stat"><b>12</b><br>Followers</div>
+  <div class="stat"><b>8</b><br>Following</div>
+  <div class="stat"><b id="bookingCount">0</b><br>Bookings</div>
+ </div>
 
-  <div class="profile-menu">
-    <button onclick="booking()">🤝 Rent a Person →</button>
-  </div>
-  <div class="profile-menu"><button onclick="showPage('chat')">💬 My Chats →</button></div>
-  <div class="profile-menu"><button onclick="notify('No notifications')">🔔 Notifications →</button></div>
-  <div class="profile-menu"><button onclick="notify('Favorites')">♡ My Favorites →</button></div>
-  <div class="profile-menu"><button onclick="notify('Your bookings')">📅 My Bookings →</button></div>
-  <div class="profile-menu"><button onclick="notify('Privacy settings')">🛡 Privacy Settings →</button></div>
-  <div class="profile-menu"><button onclick="notify('Login history')">◷ Login History →</button></div>
-  <button class="red" style="width:100%" onclick="notify('Login system will be connected later')">Sign Out</button>
+ <div class="profile-menu">
+  <b>🕒 Available Time</b>
+  <select id="availableTime">
+   <option value="1">1 Hour</option>
+   <option value="2">2 Hours</option>
+   <option value="3">3 Hours</option>
+   <option value="4">4 Hours</option>
+   <option value="5">5 Hours</option>
+  </select>
+  <button class="red" onclick="saveAvailability()">
+   Save Availability
+  </button>
+ </div>
+
+ <div class="profile-menu">
+  <button onclick="booking()">🤝 Rent a Person →</button>
+ </div>
+
+ <div class="profile-menu">
+  <button onclick="showPage('chat')">💬 My Chats →</button>
+ </div>
+
+ <div class="profile-menu">
+  <button onclick="showPage('bookings')">📅 My Bookings →</button>
+ </div>
+
+ <div class="profile-menu">
+  <button onclick="notify('Privacy settings coming soon')">
+   🛡 Privacy Settings →
+  </button>
+ </div>
+
+ <div class="profile-menu">
+  <button onclick="notify('Login history coming soon')">
+   ◷ Login History →
+  </button>
+ </div>
 </section>
 
 <!-- BOOKING MODAL -->
 <div class="modal" id="bookingModal">
-  <div class="modal-box">
-    <h2>Booking Request</h2>
-    <input id="bookName" placeholder="Person name">
-    <select id="bookHours">
-      <option>1 Hour</option>
-      <option>2 Hours</option>
-      <option>3 Hours</option>
-      <option>4 Hours</option>
-      <option>5 Hours</option>
-    </select>
-    <input id="bookDate" type="date">
-    <input id="bookPrice" type="number" placeholder="Price ₹">
-    <button class="red" style="width:100%" onclick="submitBooking()">Send Request</button>
-    <button class="filter" style="width:100%;margin-top:10px" onclick="closeBooking()">Cancel</button>
-  </div>
+ <div class="modal-box">
+  <h2>Booking Request</h2>
+
+  <label>Person Name</label>
+  <input id="bookName" placeholder="Person name">
+
+  <label>Available Hours</label>
+  <select id="bookHours">
+   <option value="1">1 Hour</option>
+   <option value="2" selected>2 Hours</option>
+   <option value="3">3 Hours</option>
+   <option value="4">4 Hours</option>
+   <option value="5">5 Hours</option>
+  </select>
+
+  <label>Booking Date</label>
+  <input id="bookDate" type="date">
+
+  <label>Price (₹)</label>
+  <input id="bookPrice" type="number" min="0" placeholder="Price ₹">
+
+  <button class="red" style="width:100%;margin-top:10px"
+   onclick="submitBooking()">Send Request</button>
+
+  <button class="filter" style="width:100%;margin-top:10px"
+   onclick="closeBooking()">Cancel</button>
+ </div>
 </div>
 
+<!-- BOTTOM NAVIGATION -->
 <div class="bottom">
-  <button class="nav active" onclick="showPage('home',this)"><span>⌂</span>Home</button>
-  <button class="nav" onclick="showPage('chat',this)"><span>▤</span>Chat</button>
-  <button class="plus" onclick="booking()">+</button>
-  <button class="nav" onclick="notify('Your bookings')"><span>▦</span>Bookings</button>
-  <button class="nav" onclick="showPage('profile',this)"><span>♟</span>Profile</button>
+ <button class="nav active" onclick="showPage('home',this)">
+  <span>⌂</span>Home
+ </button>
+
+ <button class="nav" onclick="showPage('chat',this)">
+  <span>▤</span>Chat
+ </button>
+
+ <button class="plus" onclick="booking()">+</button>
+
+ <button class="nav" onclick="showPage('bookings',this)">
+  <span>▦</span>Bookings
+ </button>
+
+ <button class="nav" onclick="showPage('profile',this)">
+  <span>♟</span>Profile
+ </button>
 </div>
 
 <div class="toast" id="toast"></div>
 
+<!-- APPLICATION FILES -->
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+
 <script>
-const users=[
- {name:"Aarav",user:"@Aarav_123",gender:"Male",distance:"1.2 km",hours:"2 Hours Free",price:300,img:12},
- {name:"Riya",user:"@Riya_456",gender:"Female",distance:"2.5 km",hours:"1 Hour Free",price:250,img:47},
- {name:"Kabir",user:"@Kabir_789",gender:"Male",distance:"3.8 km",hours:"3 Hours Free",price:400,img:13}
+
+// =====================================
+// TIMEPARTNER UI
+// =====================================
+
+const users = [
+ {name:"Aarav",user:"@Aarav_123",gender:"Male",
+ distance:"1.2 km",hours:"2 Hours Free",price:300,img:12},
+
+ {name:"Riya",user:"@Riya_456",gender:"Female",
+ distance:"2.5 km",hours:"1 Hour Free",price:250,img:47},
+
+ {name:"Kabir",user:"@Kabir_789",gender:"Male",
+ distance:"3.8 km",hours:"3 Hours Free",price:400,img:13}
 ];
 
-let currentFilter="All";
-let currentChat="";
-let bookings=0;
+let currentFilter = "All";
+let currentChat = "";
 
-function renderPeople(list=users){
+function renderPeople(list=users) {
  const box=document.getElementById("people");
- box.innerHTML="";
+ box.replaceChildren();
+
  list.forEach(u=>{
-  box.innerHTML+=`
-  <div class="person">
-   <img src="https://i.pravatar.cc/200?img=${u.img}">
-   <div class="info">
-    <div class="name">${u.name} ✓</div>
-    <small>${u.user}</small><br>
-    <span class="green">● Online</span><br>
-    📍 ${u.distance}<br>
-    ◷ ${u.hours}<br>
-    <span class="price">₹${u.price}/hr</span><br>
-    <button class="red" onclick="invite('${u.name}')">♟ Invite</button>
-   </div>
-  </div>`;
+  const card=document.createElement("div");
+  card.className="person";
+
+  const img=document.createElement("img");
+  img.src=`https://i.pravatar.cc/200?img=${u.img}`;
+  img.alt=u.name;
+
+  const info=document.createElement("div");
+  info.className="info";
+
+  const name=document.createElement("div");
+  name.className="name";
+  name.textContent=u.name+" ✓";
+
+  const details=document.createElement("div");
+  details.innerHTML="";
+
+  const username=document.createElement("small");
+  username.textContent=u.user;
+
+  const online=document.createElement("div");
+  online.className="green";
+  online.textContent="● Online";
+
+  const location=document.createElement("div");
+  location.textContent="📍 "+u.distance;
+
+  const hours=document.createElement("div");
+  hours.textContent="◷ "+u.hours;
+
+  const price=document.createElement("div");
+  price.className="price";
+  price.textContent="₹"+u.price+"/hr";
+
+  const inviteBtn=document.createElement("button");
+  inviteBtn.className="red";
+  inviteBtn.textContent="♟ Invite";
+  inviteBtn.onclick=()=>invite(u.name);
+
+  info.append(name,username,online,location,hours,price,inviteBtn);
+  card.append(img,info);
+  box.appendChild(card);
  });
 }
 
-function setFilter(type,btn){
+function setFilter(type,btn) {
  currentFilter=type;
- document.querySelectorAll(".filter").forEach(b=>{
-  if(["All","Nearby","Male","Female"].includes(b.textContent.trim()) || b.parentElement.classList.contains("filters")) b.classList.remove("selected");
+
+ document.querySelectorAll(".filters .filter").forEach(b=>{
+  b.classList.remove("selected");
  });
+
  btn.classList.add("selected");
  filterPeople();
 }
 
-function filterPeople(){
+function filterPeople() {
  const q=document.getElementById("search").value.toLowerCase();
- let list=users.filter(u=>
-  u.name.toLowerCase().includes(q) &&
-  (currentFilter==="All" ||
-   currentFilter==="Nearby" ||
-   u.gender===currentFilter)
- );
+
+ const list=users.filter(u=>{
+  const matches=u.name.toLowerCase().includes(q);
+  const gender=currentFilter==="All" ||
+   currentFilter==="Nearby" || u.gender===currentFilter;
+
+  return matches && gender;
+ });
+
  renderPeople(list);
 }
 
-function showPage(id,btn){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+// =====================================
+// PAGE NAVIGATION
+// =====================================
+
+function showPage(id,btn) {
+ document.querySelectorAll(".page").forEach(p=>{
+  p.classList.remove("active");
+ });
+
  document.getElementById(id).classList.add("active");
- document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
- if(btn)btn.classList.add("active");
+
+ document.querySelectorAll(".nav").forEach(n=>{
+  n.classList.remove("active");
+ });
+
+ if(btn) {
+  btn.classList.add("active");
+ } else {
+  const nav=document.querySelector(
+   `.nav[onclick*="'${id}'"]`
+  );
+  if(nav)nav.classList.add("active");
+ }
+
  document.getElementById("conversation").style.display="none";
  document.getElementById("chatList").style.display="block";
+
+ if(window.TimePartner && ["home","chat","profile"].includes(id)) {
+  TimePartner.navigate(id);
+ }
+
+ if(id==="bookings") {
+  TimePartner.renderBookings();
+ }
+ updateBookingCount();
 }
 
-function invite(name){
+// =====================================
+// BOOKING
+// =====================================
+
+function invite(name) {
  document.getElementById("bookName").value=name;
  booking();
 }
 
-function booking(){
+function booking() {
+ const date=document.getElementById("bookDate");
+ date.min=new Date().toISOString().split("T")[0];
+
  document.getElementById("bookingModal").style.display="flex";
 }
-function closeBooking(){
+
+function closeBooking() {
  document.getElementById("bookingModal").style.display="none";
 }
-function submitBooking(){
- const name=document.getElementById("bookName").value;
+
+function submitBooking() {
+ const name=document.getElementById("bookName").value.trim();
  const date=document.getElementById("bookDate").value;
- if(!name || !date){
-  notify("Enter person name and date");
+ const hours=Number(document.getElementById("bookHours").value);
+ const price=Number(document.getElementById("bookPrice").value || 0);
+
+ if(!name || !date) {
+  notify("Enter person name and booking date");
   return;
  }
- bookings++;
- document.getElementById("bookingCount").textContent=bookings;
+
+ if(date < new Date().toISOString().split("T")[0]) {
+  notify("Select a valid future date");
+  return;
+ }
+
+ const result=TimePartner.createBooking({
+  name,date,hours,price
+ });
+
+ if(!result) {
+  notify("Booking could not be created");
+  return;
+ }
+
  closeBooking();
- notify("Demo booking request created for "+name);
+ document.getElementById("bookName").value="";
+ document.getElementById("bookDate").value="";
+ document.getElementById("bookPrice").value="";
+
+ updateBookingCount();
+ showPage("bookings");
+
+ notify("Booking request created!");
 }
 
-function openChat(name){
+// =====================================
+// BOOKING COUNTER
+// =====================================
+
+function updateBookingCount() {
+ document.getElementById("bookingCount").textContent =
+  TimePartner.state.bookings.length;
+}
+
+// =====================================
+// COMPLETE AND RESET
+// =====================================
+
+function completeSession(id) {
+ const success=TimePartner.completeBooking(id);
+
+ if(success) {
+  notify("Session completed! New session can start.");
+  updateBookingCount();
+ }
+}
+
+function resetSession(id) {
+ const success=TimePartner.resetBooking(id);
+
+ if(success) {
+  notify("Completed booking removed. Ready for a new session.");
+  updateBookingCount();
+ }
+}
+
+// =====================================
+// AVAILABILITY
+// =====================================
+
+function saveAvailability() {
+ const hours=document.getElementById("availableTime").value;
+
+ if(TimePartner.setAvailability(hours)) {
+  notify("Availability saved!");
+ }
+}
+
+// =====================================
+// CHAT
+// =====================================
+
+function openChat(name) {
  currentChat=name;
+
  document.getElementById("chatList").style.display="none";
  document.getElementById("conversation").style.display="block";
  document.getElementById("chatTitle").textContent=name;
- document.getElementById("messages").innerHTML='<div class="bubble">Hi! How can I help you?</div>';
+
+ const box=document.getElementById("messages");
+ box.replaceChildren();
+
+ const messages=TimePartner.state.messages.filter(
+  m=>m.chatWith===name
+ );
+
+ if(messages.length===0) {
+  const welcome=document.createElement("div");
+  welcome.className="bubble";
+  welcome.textContent="Start your conversation!";
+  box.appendChild(welcome);
+ }
+
+ messages.forEach(m=>{
+  const bubble=document.createElement("div");
+  bubble.className="bubble mine";
+  bubble.textContent=m.text;
+  box.appendChild(bubble);
+ });
 }
-function closeChat(){
+
+function closeChat() {
  document.getElementById("conversation").style.display="none";
  document.getElementById("chatList").style.display="block";
 }
-function sendMessage(){
+
+function sendMessage() {
  const input=document.getElementById("message");
- if(!input.value.trim())return;
- const bubble=document.createElement("div");
- bubble.className="bubble mine";
- bubble.textContent=input.value;
- document.getElementById("messages").appendChild(bubble);
- input.value="";
+ const text=input.value.trim();
+
+ if(!text || !currentChat)return;
+
+ const message=TimePartner.sendMessage(text);
+
+ if(message) {
+  message.chatWith=currentChat;
+
+  localStorage.setItem(
+   "tp_messages",
+   JSON.stringify(TimePartner.state.messages)
+  );
+
+  const bubble=document.createElement("div");
+  bubble.className="bubble mine";
+  bubble.textContent=text;
+
+  document.getElementById("messages").appendChild(bubble);
+  input.value="";
+ }
 }
-function notify(msg){
+
+// =====================================
+// NOTIFICATIONS
+// =====================================
+
+function notify(msg) {
  const t=document.getElementById("toast");
  t.textContent=msg;
  t.style.display="block";
- setTimeout(()=>t.style.display="none",2500);
+
+ clearTimeout(window.tpToastTimer);
+
+ window.tpToastTimer=setTimeout(()=>{
+  t.style.display="none";
+ },2500);
 }
 
-renderPeople();
+// =====================================
+// START
+// =====================================
+
+document.addEventListener("DOMContentLoaded",()=>{
+ document.getElementById("availableTime").value =
+  String(TimePartner.state.availableHours);
+
+ updateBookingCount();
+ renderPeople();
+ TimePartner.renderBookings();
+});
+
 </script>
 </body>
 </html>
