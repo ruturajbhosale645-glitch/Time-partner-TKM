@@ -1,50 +1,79 @@
+
 :root {
   --bg: #080808;
   --card: #171717;
+  --card-hover: #202020;
   --red: #f10d2c;
+  --red-dark: #c90020;
   --white: #ffffff;
   --gray: #aaaaaa;
   --border: #303030;
+  --success: #16c784;
+  --radius: 17px;
 }
 
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  margin: 0;
+  min-height: 100vh;
   background: var(--bg);
   color: var(--white);
   font-family: Arial, sans-serif;
+  overflow-x: hidden;
 }
 
-button, input, select {
+button,
+input,
+select,
+textarea {
   font: inherit;
 }
 
 button {
   cursor: pointer;
+  border: none;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
+select:focus-visible,
+textarea:focus-visible {
   outline: 2px solid var(--red);
   outline-offset: 3px;
 }
 
+img {
+  max-width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
 header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
   background: #111;
   border-bottom: 1px solid var(--border);
 }
 
 .logo {
-  color: white;
+  color: var(--white);
   font-weight: 800;
+  letter-spacing: 0.5px;
 }
 
 .logo span {
@@ -52,20 +81,30 @@ header {
 }
 
 .page {
+  display: none;
+  width: 100%;
   max-width: 700px;
-  margin: auto;
+  min-height: 70vh;
+  margin: 0 auto;
+  padding: 18px 15px 100px;
+}
+
+.page.active {
+  display: block;
 }
 
 .person,
 .profile-menu,
-.chat-person {
+.chat-person,
+.booking-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 17px;
+  border-radius: var(--radius);
 }
 
 .person {
-  transition: transform .2s, border-color .2s;
+  transition: transform 0.2s, border-color 0.2s;
+  overflow: hidden;
 }
 
 .person:hover {
@@ -73,43 +112,165 @@ header {
   border-color: var(--red);
 }
 
+.person img {
+  border-radius: 12px;
+}
+
+.info {
+  color: var(--gray);
+  font-size: 14px;
+}
+
 .red {
   background: var(--red);
   color: white;
-  transition: opacity .2s;
+  border-radius: 10px;
+  padding: 11px 17px;
+  font-weight: 700;
+  transition: background 0.2s, opacity 0.2s;
 }
 
 .red:hover {
-  opacity: .85;
+  background: var(--red-dark);
 }
 
-input, select {
+.secondary {
+  background: #292929;
   color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 15px;
 }
 
-input::placeholder {
+.secondary:hover {
+  background: #353535;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  color: white;
+  background: #202020;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+input::placeholder,
+textarea::placeholder {
   color: #888;
 }
 
+select option {
+  background: #171717;
+  color: white;
+}
+
+textarea {
+  resize: vertical;
+}
+
 .bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #111;
+  border-top: 1px solid var(--border);
+  padding: 10px 5px;
   padding-bottom: max(10px, env(safe-area-inset-bottom));
 }
 
 .nav {
   min-width: 55px;
+  background: transparent;
+  color: var(--gray);
+  font-size: 12px;
+  padding: 8px 5px;
+  border-radius: 10px;
+}
+
+.nav.active {
+  color: var(--red);
+  font-weight: bold;
+}
+
+.nav:hover {
+  background: #222;
 }
 
 .modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+  background: #000b;
   backdrop-filter: blur(5px);
 }
 
+.modal.show {
+  display: flex;
+}
+
 .modal-box {
+  width: 100%;
+  max-width: 420px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #171717;
   border: 1px solid #444;
+  border-radius: 18px;
+  padding: 22px;
   box-shadow: 0 15px 50px #0009;
 }
 
 .toast {
+  position: fixed;
+  bottom: 85px;
+  left: 50%;
+  z-index: 300;
+  transform: translateX(-50%);
+  background: #252525;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 18px;
   box-shadow: 0 5px 20px #0008;
+}
+
+.chat-person {
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.booking-card {
+  padding: 15px;
+  margin-bottom: 12px;
+}
+
+.booking-card button {
+  margin-top: 10px;
+}
+
+.status-pending {
+  color: #ffc107;
+}
+
+.status-completed {
+  color: var(--success);
+}
+
+.profile-menu {
+  padding: 15px;
+  margin-bottom: 10px;
 }
 
 @media (min-width: 700px) {
@@ -123,6 +284,7 @@ input::placeholder {
     left: 50%;
     transform: translateX(-50%);
     border: 1px solid var(--border);
+    border-bottom: none;
     border-radius: 18px 18px 0 0;
   }
 }
@@ -137,6 +299,22 @@ input::placeholder {
   }
 
   .nav {
+    min-width: 48px;
     font-size: 10px;
+  }
+
+  .page {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }
