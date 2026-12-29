@@ -1,14 +1,24 @@
+
 "use strict";
 
+// =====================================
+// TIMEPARTNER CONFIGURATION
+// =====================================
+
 const TIMEPARTNER_CONFIG = {
+
   appName: "TimePartner",
-  version: "1.0.0",
+  version: "2.0.0",
 
   theme: {
     primary: "#f10d2c",
     background: "#080808",
     card: "#171717",
-    text: "#ffffff"
+    secondary: "#222222",
+    text: "#ffffff",
+    muted: "#999999",
+    success: "#16c784",
+    danger: "#ff3545"
   },
 
   supabase: {
@@ -22,19 +32,45 @@ const TIMEPARTNER_CONFIG = {
     videoCall: true,
     booking: true,
     notifications: true,
-    profile: true
+    profile: true,
+    search: true,
+    location: true,
+    userAuthentication: true
   },
 
   booking: {
     minimumHours: 1,
     maximumHours: 5,
-    currency: "INR"
+    defaultHours: 2,
+    currency: "INR",
+    requireAcceptance: true,
+    allowCompletion: true,
+    resetAfterCompletion: true
   },
 
   privacy: {
     showPhoneNumber: false,
-    requireBookingAcceptance: true
+    hidePersonalEmail: true,
+    requireBookingAcceptance: true,
+    protectUserMessages: true
+  },
+
+  security: {
+    requireLogin: true,
+    preventDuplicateBooking: true,
+    validateUserInput: true
+  },
+
+  storage: {
+    saveBookings: true,
+    saveMessages: true,
+    saveNotifications: true,
+    saveProfile: true
   }
+
 };
 
-window.TIMEPARTNER_CONFIG = TIMEPARTNER_CONFIG;
+// Global configuration
+window.TIMEPARTNER_CONFIG = Object.freeze(
+  TIMEPARTNER_CONFIG
+);
